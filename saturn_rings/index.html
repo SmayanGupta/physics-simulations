@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How Saturn may have got its rings: the Roche limit, the maths behind it, and how a moon becomes a ring." />
+    <title>Saturn's rings and the Roche limit</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='34' rx='29' ry='9' fill='none' stroke='%238BA27A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23D8C7A1'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__brand" href="#top">Roche &amp; rings</a>
+      <div class="nav__links">
+        <a href="#tug">Tug of war</a>
+        <a href="#maths">The maths</a>
+        <a href="#saturn">Saturn</a>
+        <a href="#formation">Formation</a>
+        <a href="#open">Open questions</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <canvas class="hero__stars" id="stars" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">A field guide to tidal break-up</p>
+          <h1>How a moon becomes a <em>ring</em></h1>
+          <p class="lede">
+            Get too close to a planet and its gravity stops being a leash and becomes a pair of hands, pulling you apart.
+            The line where that happens is called the <strong>Roche limit</strong>, and Saturn's rings may be what's left of a moon that crossed it.
+          </p>
+          <div class="hero__stats">
+            <div><span class="stat__num">2.44</span><span class="stat__label">the magic number for a fluid moon</span></div>
+            <div><span class="stat__num">~133k km</span><span class="stat__label">Saturn's Roche limit for ice</span></div>
+            <div><span class="stat__num">~137k km</span><span class="stat__label">where the main rings end</span></div>
+          </div>
+        </div>
+        <div class="hero__art" id="hero-saturn" aria-hidden="true"></div>
+      </div>
+      <a class="hero__scroll" href="#tug" aria-label="Scroll to start">Start reading ↓</a>
+    </header>
+
+    <main>
+      <section class="section reveal" id="tug">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>A gravitational tug of war</h2>
+        </div>
+        <div class="split">
+          <div class="prose">
+            <p>
+              Gravity gets weaker with distance. That sounds harmless, but it means a planet pulls the
+              <strong>near side</strong> of a moon harder than its <strong>far side</strong>. The difference stretches the moon along the line to the planet.
+              This stretching is called a <em>tidal force</em>. It's the same thing that causes ocean tides on Earth.
+            </p>
+            <p>
+              Pulling the other way is the moon's <strong>own gravity</strong>, which tries to keep it in one piece.
+              For a "rubble pile" moon (a loose heap of rock and ice, held together by nothing but gravity), that's the only glue there is.
+            </p>
+            <p>
+              Far away, the moon's own gravity wins easily. But the stretch grows very quickly as the moon gets closer.
+              At some distance the two forces are exactly equal. Any closer and the moon starts coming apart. <strong>That distance is the Roche limit.</strong>
+            </p>
+            <aside class="callout">
+              <span class="callout__tag">Why you don't get ripped apart</span>
+              The Roche limit only applies to things held together by gravity. You, a spacecraft or a solid boulder are held together by chemical bonds,
+              which are far stronger. The International Space Station orbits well inside Earth's Roche limit and is fine.
+            </aside>
+          </div>
+          <figure class="figure">
+            <svg viewBox="0 0 520 300" role="img" aria-labelledby="tugTitle tugDesc" class="diagram">
+              <title id="tugTitle">Tidal forces on a moon</title>
+              <desc id="tugDesc">A planet on the left pulls the near side of a moon harder than the far side, stretching it. The moon's own gravity pulls inward.</desc>
+              <defs>
+                <marker id="arr-strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5683f" /></marker>
+                <marker id="arr-mid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c98a5e" /></marker>
+                <marker id="arr-weak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9ad8a" /></marker>
+                <marker id="arr-self" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e7352" /></marker>
+              </defs>
+              <circle cx="-20" cy="150" r="110" class="d-planet" />
+              <line x1="200" y1="40" x2="200" y2="260" class="d-roche" />
+              <text x="208" y="54" class="d-label d-label--sage">Roche limit</text>
+              <ellipse cx="370" cy="150" rx="70" ry="54" class="d-moon" />
+              <g class="d-arrow d-arrow--strong">
+                <line x1="298" y1="150" x2="228" y2="150" marker-end="url(#arr-strong)" />
+              </g>
+              <g class="d-arrow d-arrow--mid">
+                <line x1="372" y1="150" x2="334" y2="150" marker-end="url(#arr-mid)" />
+              </g>
+              <g class="d-arrow d-arrow--weak">
+                <line x1="462" y1="150" x2="446" y2="150" marker-end="url(#arr-weak)" />
+              </g>
+              <g class="d-arrow d-arrow--self">
+                <line x1="370" y1="78" x2="370" y2="106" marker-end="url(#arr-self)" />
+                <line x1="370" y1="222" x2="370" y2="194" marker-end="url(#arr-self)" />
+              </g>
+              <text x="262" y="138" class="d-label" text-anchor="middle">strong pull</text>
+              <text x="478" y="134" class="d-label" text-anchor="middle">weak pull</text>
+              <text x="370" y="244" class="d-label d-label--sage" text-anchor="middle">moon's own gravity</text>
+              <text x="36" y="154" class="d-label d-label--dark" text-anchor="middle">planet</text>
+            </svg>
+            <figcaption>The near side (left) is pulled harder than the far side (right). The difference stretches the moon; its own gravity (green arrows) holds it together.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tinted reveal" id="maths">
+        <div class="container">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Working out the Roche limit</h2>
+        </div>
+        <p class="prose prose--intro">
+          You can get a good estimate with nothing more than Newton's law of gravity. Picture a single pebble sitting on the moon's surface, on the side facing the planet.
+          We'll ask one question: <em>which pull on that pebble is stronger?</em>
+        </p>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>The moon holds the pebble</h3>
+              <p>The moon (mass <span class="tex" data-tex="m"></span>, radius <span class="tex" data-tex="r"></span>) pulls the pebble towards its centre:</p>
+              <div class="tex tex--block" data-tex="a_{\text{self}} = \frac{G\,m}{r^{2}}"></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>The planet stretches the moon</h3>
+              <p>
+                The planet (mass <span class="tex" data-tex="M"></span>) is a distance <span class="tex" data-tex="d"></span> from the moon's centre,
+                but only <span class="tex" data-tex="d - r"></span> from the pebble. The <em>stretch</em> is the difference between those two pulls:
+              </p>
+              <div class="tex tex--block" data-tex="a_{\text{tide}} = \frac{G\,M}{(d-r)^{2}} - \frac{G\,M}{d^{2}} \;\approx\; \frac{2\,G\,M\,r}{d^{3}}"></div>
+              <p class="note">The shortcut on the right works because the moon is small compared with its distance. Notice the <span class="tex" data-tex="d^{3}"></span>: halve the distance and the stretch gets <strong>8 times</strong> stronger.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Set them equal</h3>
+              <p>The moon starts losing pebbles when the stretch beats its own gravity. The break-even point is:</p>
+              <div class="tex tex--block" data-tex="\frac{2\,G\,M\,r}{d^{3}} = \frac{G\,m}{r^{2}} \quad\Longrightarrow\quad d = r\left(\frac{2M}{m}\right)^{1/3}"></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__num">4</div>
+            <div class="step__body">
+              <h3>Swap masses for densities</h3>
+              <p>
+                Write each mass as volume × density, using the planet's radius <span class="tex" data-tex="R"></span> and
+                densities <span class="tex" data-tex="\rho_M"></span> (planet) and <span class="tex" data-tex="\rho_m"></span> (moon).
+                The moon's size <strong>cancels out</strong>:
+              </p>
+              <div class="tex tex--block" data-tex="M = \tfrac{4}{3}\pi R^{3}\rho_M, \quad m = \tfrac{4}{3}\pi r^{3}\rho_m \quad\Longrightarrow\quad d \approx 1.26\,R\left(\frac{\rho_M}{\rho_m}\right)^{1/3}"></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__num">5</div>
+            <div class="step__body">
+              <h3>Real moons are squishier</h3>
+              <p>
+                Our pebble moon stayed perfectly round. A real rubble or fluid moon <em>stretches into an egg shape</em> as it gets close,
+                which pushes its ends even nearer the planet and makes it weaker. Édouard Roche worked out the fuller answer in 1848:
+              </p>
+              <div class="tex tex--block tex--hero" data-tex="d_{\text{Roche}} \approx 2.44\,R\left(\frac{\rho_M}{\rho_m}\right)^{1/3}"></div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="takeaways">
+          <div class="takeaway">
+            <h4>Size doesn't matter</h4>
+            <p>A pebble-sized rubble pile and a moon-sized one break up at the same distance. Only <strong>density</strong> counts.</p>
+          </div>
+          <div class="takeaway">
+            <h4>Fluffy breaks first</h4>
+            <p>A low-density moon (small <span class="tex" data-tex="\rho_m"></span>) has a <strong>bigger</strong> Roche limit, so it breaks up farther out.</p>
+          </div>
+          <div class="takeaway">
+            <h4>It's a range, not a line</h4>
+            <p>Real moons sit between the rigid (1.26) and fluid (2.44) answers, depending on how loose and how spinning they are.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="saturn">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Plugging in Saturn</h2>
+        </div>
+        <div class="split split--wide-left">
+          <div class="prose">
+            <p>
+              Saturn is a gas giant, so it's surprisingly light for its size. Its average density is lower than water's.
+              Its rings are mostly water ice, which is a little denser.
+            </p>
+            <div class="numbers">
+              <div class="numbers__row"><span>Saturn's radius, <span class="tex" data-tex="R"></span></span><strong>60,268 km</strong></div>
+              <div class="numbers__row"><span>Saturn's density, <span class="tex" data-tex="\rho_M"></span></span><strong>0.69 g/cm³</strong></div>
+              <div class="numbers__row"><span>Ice density, <span class="tex" data-tex="\rho_m"></span></span><strong>0.92 g/cm³</strong></div>
+            </div>
+            <div class="tex tex--block" data-tex="d_{\text{fluid}} \approx 2.44 \times 60{,}268\text{ km} \times \left(\tfrac{0.69}{0.92}\right)^{1/3} \approx \mathbf{133{,}000\text{ km}}"></div>
+            <div class="tex tex--block" data-tex="d_{\text{rigid}} \approx 1.26 \times 60{,}268\text{ km} \times \left(\tfrac{0.69}{0.92}\right)^{1/3} \approx \mathbf{69{,}000\text{ km}}"></div>
+            <p>
+              Now compare that with where the rings actually are. Saturn's bright main rings stretch out to about <strong>137,000 km</strong>,
+              right around the fluid Roche limit. Beyond it, the material has gathered into moons instead.
+            </p>
+          </div>
+          <aside class="callout callout--quiet">
+            <span class="callout__tag">Wait, there are moons <em>inside</em> the limit?</span>
+            Yes. Tiny moons like Pan and Daphnis orbit within the rings. They're small and probably have some strength of their own,
+            and they behave more like rigid bodies than fluid ones. The 2.44 number is for a loose, fluid-like moon, not every object.
+          </aside>
+        </div>
+        <figure class="figure figure--wide">
+          <div id="scale-chart" class="scale-chart"></div>
+          <figcaption>Saturn's rings and nearest moons, drawn to scale by distance from Saturn's centre. The shaded band is the range of possible Roche limits for icy material.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section section--tinted reveal" id="formation">
+        <div class="container">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>From moon to ring, step by step</h2>
+        </div>
+        <p class="prose prose--intro">
+          One leading idea is that Saturn's rings are the remains of an icy moon that drifted inward until it crossed the Roche limit.
+          Here's what that would have looked like.
+        </p>
+        <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="open">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2>What scientists still argue about</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card__tag">Origin</span>
+            <h3>Which moon, and how?</h3>
+            <p>
+              Ideas include a large moon whose icy outer layer was stripped as it spiralled in, a mid-sized moon that was torn apart,
+              or a comet shredded on a close pass. All of them rely on the Roche limit; they differ on what crossed it.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Age</span>
+            <h3>Young or ancient?</h3>
+            <p>
+              The Cassini spacecraft found the rings are surprisingly clean and light, which suggested they could be as young as a hundred million years or so, far younger than Saturn itself.
+              Other researchers argue rings could stay clean for billions of years. The debate is still open.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Future</span>
+            <h3>Will they last?</h3>
+            <p>
+              Ring material is slowly raining down onto Saturn. Over many millions of years the rings could thin out a lot,
+              meaning we may live in a lucky moment to see them at their best.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal" id="sim">
+        <div class="sim-placeholder">
+          <div class="sim-placeholder__orbit" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow eyebrow--dark">Coming next</p>
+            <h2>The live simulation</h2>
+            <p>
+              A few hundred icy pebbles, held together only by their own gravity, drifting towards Saturn.
+              Watch them stretch, peel apart and spread into a ring, all driven by the maths above.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with Vite, TypeScript and KaTeX. Numbers are rounded; the Roche formulas are simplified estimates.</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
